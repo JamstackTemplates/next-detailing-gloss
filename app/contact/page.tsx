@@ -4,7 +4,7 @@ import { JamstacksSupportForm } from '../../components/jamstacks-support-form';
 import { OpenBadge } from '../../components/open-badge';
 import { PageHead } from '../../components/page-head';
 import { ContactLinks } from '../../components/site-footer';
-import { business, crewHours, crewHoursSummary } from '../../content/business';
+import { crewHours, crewHoursSummary, publicEmail, publicPhone } from '../../content/business';
 import { pageMetadata } from '../../lib/page-metadata';
 import { site } from '../../lib/site';
 
@@ -26,16 +26,16 @@ export default function ContactPage() {
           <li>Two or three days that suit you</li>
         </ul>
         <ContactLinks />
-        <div className="mt-4"><OpenBadge hours={crewHours} summary={`Crew hours ${crewHoursSummary}`} alwaysShowSchedule /></div>
+        {crewHoursSummary && <div className="mt-4"><OpenBadge hours={crewHours} summary={`Crew hours ${crewHoursSummary}`} alwaysShowSchedule /></div>}
         <p className="mt-5 border-t border-line pt-4 text-sm text-muted">Sending this doesn't reserve a time. We'll reply to agree a day and a price, and nothing is confirmed until then.</p>
       </section>
       <section aria-label="Contact options" className="primer rounded-2xl border border-line p-5 sm:p-8">
         {hosted ? <>
           <Heading>Send an enquiry</Heading>
-          <div className="mt-4"><JamstacksSupportForm siteId={site.jamstacksSite} embedUrl={site.jamstacksEmbedUrl} email={business.email} /></div>
+          <div className="mt-4"><JamstacksSupportForm siteId={site.jamstacksSite} embedUrl={site.jamstacksEmbedUrl} email={publicEmail} /></div>
         </> : <div className="grid gap-4">
           <Heading>Write to the crew</Heading>
-          <Lede>Email the details of your car or give us a call with a question.</Lede>
+          <Lede>Email the details of your car{publicPhone ? ' or give us a call with a question.' : '.'}</Lede>
           <ContactLinks />
         </div>}
       </section>

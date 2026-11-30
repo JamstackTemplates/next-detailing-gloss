@@ -1,0 +1,356 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Business name",
+        "maxLength": 100
+      },
+      "description": {
+        "type": "string",
+        "title": "Search description",
+        "maxLength": 300,
+        "description": "Used in search and link previews.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 500,
+        "description": "Introduce your mobile detailing business in your own words.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        }
+      },
+      "serviceArea": {
+        "type": "string",
+        "title": "Service area",
+        "maxLength": 100,
+        "description": "The region or communities you serve, such as Leeds and Bradford."
+      },
+      "address": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Dispatch base",
+        "description": "Shown on the Service areas page. A town or landmark is enough for a mobile business.",
+        "additionalProperties": false,
+        "properties": {
+          "streetAddress": {
+            "type": "string",
+            "title": "Street or landmark",
+            "maxLength": 150,
+            "ui": {
+              "autocomplete": "street-address"
+            }
+          },
+          "addressLocality": {
+            "type": "string",
+            "title": "Town or city",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level2"
+            }
+          },
+          "addressRegion": {
+            "type": "string",
+            "title": "Region",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level1"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "Postcode or ZIP code",
+            "maxLength": 30,
+            "ui": {
+              "autocomplete": "postal-code"
+            }
+          },
+          "addressCountry": {
+            "type": "string",
+            "title": "Country code",
+            "maxLength": 2,
+            "format": "country-code",
+            "ui": {
+              "autocomplete": "country",
+              "placeholder": "GB"
+            }
+          }
+        },
+        "required": [
+          "addressLocality",
+          "addressCountry"
+        ]
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Crew hours",
+        "description": "Use 24-hour times such as 09:00–17:00. Leave a day blank if you’re closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "content/business.ts": "b4e093bcdd79208d4ba4266dbdbfb9b22bd72d81083ae010871c8331b58810fb",
+    "content/service-areas.ts": "7c8961323a2dbe4f75fbc610ede5c593b5b27ad4440466463611df0a143eaf61",
+    "site.config.json": "47991193be55adbe7019823dd44a15c5087c80f206c092b49d0a8ad2de96f405"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"Paint so clear it reflects the street sign.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"Mobile paint correction and ceramic coating at your home or office. We bring the water, the power and the light. You bring the keys.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"hello@mirrorfinishdetailing.example\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"+1 (480) 555-0147\"",
+      "format": "tsValue"
+    },
+    "serviceArea": {
+      "file": "content/business.ts",
+      "find": "\"East Valley, AZ\"",
+      "format": "tsValue"
+    },
+    "address": {
+      "file": "content/business.ts",
+      "find": "\"Tempe Town Lake, Tempe, AZ, US\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "(?<street>.+), (?<city>[^,]+), (?<region>[^,]+), (?<country>[A-Z]{2})",
+        "fields": {
+          "streetAddress": "street",
+          "addressLocality": "city",
+          "addressRegion": "region",
+          "addressCountry": "country"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.streetAddress",
+              "address.addressLocality",
+              "address.addressRegion",
+              "address.postalCode",
+              "address.addressCountry"
+            ],
+            "separator": ", "
+          }
+        ]
+      }
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Mo-Sa 07:00–17:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Mo-Sa (?<open>[^;]+)",
+        "fields": {
+          "monday": "open",
+          "tuesday": "open",
+          "wednesday": "open",
+          "thursday": "open",
+          "friday": "open",
+          "saturday": "open"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    }
+  },
+  "textReplacements": [
+    {
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea",
+        "timeZone"
+      ],
+      "file": "content/service-areas.ts",
+      "find": "export const showDetailedRoutes = true;",
+      "replace": "export const showDetailedRoutes = false;"
+    }
+  ]
+}

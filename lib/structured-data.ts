@@ -1,19 +1,24 @@
-import { business, crewHours } from '../content/business.ts';
+import { crewDays, crewHours, publicEmail, publicPhone, serviceArea } from '../content/business.ts';
 import { packages, vehicleSizes, type VehicleSize } from '../content/packages.ts';
-import { serviceAreas } from '../content/service-areas.ts';
+import { serviceAreas, showDetailedRoutes } from '../content/service-areas.ts';
 import { absoluteUrl } from './paths.ts';
-import { site } from './site.ts';
+import { site, socialImage } from './site.ts';
 
 export function businessStructuredData(items = packages) {
   const url = absoluteUrl('/');
   return {
     '@context': 'https://schema.org', '@type': 'AutoWash',
-    name: business.name, description: site.description, email: business.email, telephone: business.phone,
-    ...(url ? { url, image: `${site.url}/og.png` } : {}),
-    areaServed: serviceAreas.map(area => ({ '@type': 'Place', name: area.name })),
-    openingHoursSpecification: crewHours.filter(entry => entry.opens).map(({ day, opens, closes }) => ({
-      '@type': 'OpeningHoursSpecification', dayOfWeek: `https://schema.org/${day}`, opens, closes,
-    })),
+    name: site.name, description: site.description, email: publicEmail,
+    ...(publicPhone ? { telephone: publicPhone } : {}),
+    ...(url ? { url, image: `${site.url}${socialImage}` } : {}),
+    ...(showDetailedRoutes
+      ? { areaServed: serviceAreas.map(area => ({ '@type': 'Place', name: area.name })) }
+      : serviceArea ? { areaServed: [{ '@type': 'Place', name: serviceArea }] } : {}),
+    ...(crewDays.length ? {
+      openingHoursSpecification: crewHours.filter(entry => entry.opens).map(({ day, opens, closes }) => ({
+        '@type': 'OpeningHoursSpecification', dayOfWeek: `https://schema.org/${day}`, opens, closes,
+      })),
+    } : {}),
     hasOfferCatalog: {
       '@type': 'OfferCatalog', name: 'Detailing packages',
       itemListElement: items.map(detail => ({

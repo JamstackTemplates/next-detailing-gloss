@@ -1,0 +1,29 @@
+{
+  "domain": "elanmotordetailing.example",
+  "values": {
+    "name": "Élan & Motor Detailing",
+    "description": "Driveway valeting, interior deep cleans and protective finishes for drivers in Leeds and Bradford. Request a visit and get an upfront quote for your vehicle.",
+    "headline": "Polish with care. Drive in style.",
+    "introduction": "From muddy footwells to tired paintwork, we get your car looking its best outside your house or workplace. Choose a valet or protective finish.",
+    "email": "bookings@elanmotordetailing.example",
+    "phone": "+44 7700 900123",
+    "serviceArea": "Leeds & Bradford",
+    "address": {
+      "streetAddress": "14 Kirkstall Road",
+      "addressLocality": "Leeds",
+      "addressRegion": "West Yorkshire",
+      "postalCode": "LS3 1LH",
+      "addressCountry": "GB"
+    },
+    "timeZone": "Europe/London",
+    "hours": {
+      "monday": "09:30–16:30",
+      "tuesday": "09:30–16:30",
+      "wednesday": "11:00–19:00",
+      "thursday": "09:30–16:30",
+      "friday": "09:30–15:00",
+      "saturday": "",
+      "sunday": ""
+    }
+  }
+}

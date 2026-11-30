@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { addons } from '../content/addons.ts';
+import { crewDays, publicPhone, serviceArea } from '../content/business.ts';
 import { packages } from '../content/packages.ts';
 import { results } from '../content/results.ts';
-import { serviceAreas } from '../content/service-areas.ts';
+import { serviceAreas, showDetailedRoutes } from '../content/service-areas.ts';
 import { validateContent } from '../content/validate.ts';
 import { businessStructuredData, jsonLd } from '../lib/structured-data.ts';
 
@@ -35,7 +36,7 @@ test('invalid owner edits identify the item and field', () => {
   assert.throws(() => validateContent(depth), /mustang-bonnet\.paintDepth\.after/);
 
   const area = copy();
-  area.serviceAreas[0].serviceDays.push('Sunday');
+  area.serviceAreas[0].serviceDays.push(area.serviceAreas[0].serviceDays[0]);
   assert.throws(() => validateContent(area), /tempe\.serviceDays/);
 });
 
@@ -77,7 +78,10 @@ test('AutoWash schema follows service areas and package price or availability ed
   const schema = businessStructuredData(data.packages);
   assert.equal(schema['@type'], 'AutoWash');
   assert.ok(!('address' in schema));
-  assert.deepEqual(schema.areaServed.map(area => area.name), serviceAreas.map(area => area.name));
+  const areaNames = showDetailedRoutes ? serviceAreas.map(area => area.name) : [serviceArea].filter(Boolean);
+  assert.deepEqual(schema.areaServed?.map(area => area.name) ?? [], areaNames);
+  assert.equal(schema.telephone, publicPhone || undefined);
+  assert.deepEqual(schema.openingHoursSpecification?.map(entry => entry.dayOfWeek.split('/').at(-1)) ?? [], crewDays);
   const items = schema.hasOfferCatalog.itemListElement;
   assert.equal(items.find(item => item.name === mirror.name)?.itemListElement[0].price, 299);
   assert.equal(items.find(item => item.name === wash.name)?.itemListElement[0].price, undefined);

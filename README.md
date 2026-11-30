@@ -18,13 +18,13 @@ npm start
 
 | File | What to edit |
 | --- | --- |
-| `app/page.tsx` | Home copy, correction steps and calls to action |
+| `app/page.tsx` | Home sections, correction steps and calls to action |
 | `app/packages/page.tsx` | Pad key, coating note and FAQ |
 | `app/results/page.tsx` | Results intro and measurement explainer |
 | `app/service-areas/page.tsx` | On-site requirements and summer heat guidance |
 | `app/contact/page.tsx` | Enquiry intro, message checklist and fallback copy |
 | `app/not-found.tsx` | Burn-through heading and recovery links |
-| `content/business.ts` | Business name, public email, phone, base landmark and crew hours |
+| `content/business.ts` | Homepage headline and introduction, public email, phone, coverage, dispatch base and crew hours |
 | `content/packages.ts` | Package names, prices, hours, scope and prerequisites |
 | `content/addons.ts` | Add-on names, prices, eligibility and availability |
 | `content/service-areas.ts` | Area names, open weekdays, travel fees, map coordinates and optional notes |
@@ -34,7 +34,7 @@ npm start
 | `app/tailwind.input.css` | Primer and Night bay palettes, typography and shared styles |
 | `components/art/` | Inline vector illustrations and icons |
 
-Edit page copy in its route file. For example, change the text inside `<Hero.Heading>` in `app/page.tsx`. For a business rename, update `business.name` and `site.config.json.name`, the wordmark in `components/site-header.tsx` and the social image in `public/og.png`. Artwork uses locally bundled Michroma and Exo 2 via Fontsource. Both packages include their SIL Open Font License.
+The Jamstacks setup form pre-fills the business details when you create a site. Edit the homepage headline and introduction in `content/business.ts`. To rename the business, update `site.config.json.name`. Page titles and the wordmark use that value. Artwork uses locally bundled Michroma and Exo 2 via Fontsource. Both packages include their SIL Open Font License.
 
 ### Change a package price
 
@@ -54,7 +54,9 @@ For measured exterior paint, include both `gloss` and `paintDepth` with `before`
 
 ### Edit areas and hours
 
-In `content/service-areas.ts`, use whole travel fees from 0 to 100. A zero fee displays as “Free.” Select `serviceDays` from the open crew days and use percentages for `mapPosition.x` and `mapPosition.y`. Check label placement in the SVG after moving a decal. Update `crewHours` and the corresponding static `crewHoursSummary` in `content/business.ts` when changing the schedule. Same-day opening intervals use inclusive opening and exclusive closing times. The browser refreshes status every minute in the IANA zone specified by `site.config.json`.
+The setup form shows your service area and optional dispatch base. To publish detailed routes, edit the areas in `content/service-areas.ts` and the map in `components/art/route-map.tsx`, then set `showDetailedRoutes` to `true`. Use whole travel fees from 0 to 100. A zero fee displays as “Free.” Choose full weekday names for `serviceDays` and percentage coordinates for `mapPosition.x` and `mapPosition.y`. Check label placement in the SVG after moving a decal.
+
+Set `openingSchedule` in `content/business.ts` to local times, for example `Mo-Th 09:00–17:00; Fr 09:00–15:00`, or leave it blank to omit crew hours. The route timetable shows days with published crew hours. Same-day opening intervals use inclusive opening and exclusive closing times. The browser refreshes status every minute in the IANA zone specified by `site.config.json`.
 
 ## Public configuration and Contact
 
@@ -62,7 +64,7 @@ The provisioner can replace `site.config.json`. Keep its existing public shape, 
 
 | Environment variable | Build-time meaning |
 | --- | --- |
-| `JAMSTACKS_SITE` | Public site ID. Blank uses the file default. An unset ID gives the email and phone fallback. |
+| `JAMSTACKS_SITE` | Public site ID. Blank uses the file default. An unset ID gives the email fallback and a phone link when provided. |
 | `NEXT_PUBLIC_JAMSTACKS_CDN_URL` | Public asset CDN, defaulting to `https://cdn.jamstacks.net` |
 | `NEXT_PUBLIC_SITE_DOMAIN` | Override for the configured hostname |
 | `SITE_TIME_ZONE` | Override for the configured IANA crew time zone |

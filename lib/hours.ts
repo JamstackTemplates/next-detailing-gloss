@@ -23,10 +23,49 @@ export function validateHours(hours: readonly OpeningHours[]): void {
   }
   if (hours.length !== 7) throw new Error('hours: expected seven weekdays');
 }
+const dayCodes = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+
+/** Read semicolon-separated local hours, with a single day or a contiguous range per entry. */
+export function parseOpeningHours(schedule: string): OpeningHours[] {
+  const hours: OpeningHours[] = DAYS.map(day => ({ day }));
+  for (const entry of schedule.split('; ').filter(Boolean)) {
+    const match = /^([A-Z][a-z])(?:-([A-Z][a-z]))? (\d{2}:\d{2})[–-](\d{2}:\d{2})$/.exec(entry);
+    if (!match) throw new Error(`hours: invalid schedule entry "${entry}"`);
+    const [, first, last = first, opens, closes] = match;
+    const start = dayCodes.indexOf(first);
+    const end = dayCodes.indexOf(last);
+    if (start < 0 || end < start) throw new Error(`hours: invalid day range in "${entry}"`);
+    for (let index = start; index <= end; index++) {
+      if (hours[index].opens !== undefined) throw new Error(`hours: ${DAYS[index]} occurs more than once`);
+      hours[index] = { day: DAYS[index], opens, closes };
+    }
+  }
+  validateHours(hours);
+  return hours;
+}
+
 const hourLabel = (clockTime: string) => {
   const [hour, minute] = clockTime.split(':').map(Number);
   return `${hour % 12 || 12}${minute ? `:${String(minute).padStart(2, '0')}` : ''} ${hour >= 12 ? 'pm' : 'am'}`;
 };
+
+export function summarizeOpeningHours(hours: readonly OpeningHours[]): string {
+  const groups: { first: number; last: number; opens: string; closes: string }[] = [];
+  for (const [index, { opens, closes }] of hours.entries()) {
+    if (!opens || !closes) continue;
+    const previous = groups.at(-1);
+    if (previous && previous.last === index - 1 && previous.opens === opens && previous.closes === closes) {
+      previous.last = index;
+    } else {
+      groups.push({ first: index, last: index, opens, closes });
+    }
+  }
+  return groups.map(({ first, last, opens, closes }) => {
+    const firstDay = hours[first].day.slice(0, 3);
+    const days = first === last ? firstDay : `${firstDay}–${hours[last].day.slice(0, 3)}`;
+    return `${days}, ${hourLabel(opens)}–${hourLabel(closes)}`;
+  }).join('; ');
+}
 
 export const openingLabels = {
   open: (closes: string) => `Open now · until ${closes}`,

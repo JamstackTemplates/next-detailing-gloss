@@ -1,4 +1,5 @@
 import { DarkModeToggle } from 'jamstacks';
+import { site } from '../lib/site';
 import { RequestLink } from './detailing';
 import { SiteLink } from './site-link';
 
@@ -8,8 +9,10 @@ const navigation = [
 ] as const;
 
 export function Wordmark() {
+  const separator = site.name.lastIndexOf(' ');
+  const name = separator < 0 ? site.name : site.name.slice(0, separator);
   return <SiteLink href="/" className="wordmark">
-    <strong>MIRROR FINISH</strong><small>Detailing</small>
+    <strong>{name}</strong>{separator >= 0 && <small>{site.name.slice(separator)}</small>}
   </SiteLink>;
 }
 

@@ -92,7 +92,7 @@ export function ReflectionBay() {
         <g transform="translate(285 262) skewX(-28) scale(1.13 .67)" stroke="#ffffff" strokeWidth="1" opacity=".85"><HexLights /></g>
         <g transform="translate(620 452) skewX(-28) scale(1.06 -.6)" opacity=".78">
           <path d="M22-24v88m-40 0h102v28H-18z" stroke="#d5f3fc" strokeWidth="1.8" fill="#2c5361" />
-          <text x="-7" y="83" fill="#f3fcff" fontSize="13.5" fontWeight="700" letterSpacing="1.6">MILL AVE</text>
+          <text x="-7" y="83" fill="#f3fcff" fontSize="13.5" fontWeight="700" letterSpacing="1.6">MAIN ST</text>
           <path d="M136-10q5 58-9 106m0 0q-27 34-54-5m54 5q14 35 54 19m-54-19q-40 9-56-18m56 18q38 9 60-30m-60 30q-10 38-36 39" fill="none" stroke="#07111a" strokeWidth="3.4" />
         </g>
       </g>

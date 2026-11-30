@@ -2,11 +2,11 @@ import { Icon, type IconName } from '../../components/art/icons';
 import { RouteMap } from '../../components/art/route-map';
 import { CallToAction, Heading, Lede, RequestLink, Section, SectionIntro } from '../../components/detailing';
 import { PageHead } from '../../components/page-head';
-import { business, crewDays } from '../../content/business';
-import { serviceAreas } from '../../content/service-areas';
+import { crewDays, dispatchBase, serviceArea } from '../../content/business';
+import { serviceAreas, showDetailedRoutes } from '../../content/service-areas';
 import { pageMetadata } from '../../lib/page-metadata';
 
-export const metadata = pageMetadata('/service-areas/', 'Service areas', 'Find mobile detailing routes, crew days and travel fees for Tempe and the surrounding Phoenix-area communities.');
+export const metadata = pageMetadata('/service-areas/', 'Service areas', serviceArea ? `Find out where we offer mobile detailing in ${serviceArea}.` : 'Ask about mobile detailing coverage in your area.');
 const fee = (amount: number) => amount ? `$${amount}` : 'Free';
 
 const setup: { icon: IconName; title: string; copy: string }[] = [
@@ -17,26 +17,31 @@ const setup: { icon: IconName; title: string; copy: string }[] = [
 
 export default function ServiceAreasPage() {
   return <>
-    <PageHead title="Service areas" label="East Valley routes" reading={`${serviceAreas.length} areas`}>
-      Our prep yard is near {business.base} in {business.city} and is closed to visitors. The crew does all detailing at your home or office.
+    <PageHead title="Service areas" label="Coverage" reading={showDetailedRoutes ? `${serviceAreas.length} areas` : 'Mobile service'}>
+      {serviceArea && <>We serve {serviceArea}. </>}
+      {dispatchBase && <>We dispatch from {dispatchBase}. </>}
+      The crew does all detailing at your home or office.
     </PageHead>
 
-    <Section>
+    {showDetailedRoutes && <Section>
       <div className="grid items-start gap-6 lg:grid-cols-[1.55fr_.9fr] lg:gap-9">
         <div className="grid gap-5"><Heading>The route map</Heading><RouteMap areas={serviceAreas} /></div>
         <ol className="divide-y divide-line border-y border-line" aria-label="Map legend and travel fees">
-          {serviceAreas.map((area, index) => <li key={area.id} className="grid grid-cols-[2rem_1fr_auto] items-center gap-x-3 py-2.5">
-            <span className="area-number">{index + 1}</span>
-            <div><p className="font-semibold">{area.name}</p>
-              <p className="text-sm text-muted">{area.serviceDays.length === crewDays.length ? 'Mon–Sat' : area.serviceDays.map(day => day.slice(0, 3)).join(', ')}</p>
-            </div>
-            <span className="text-sm font-semibold">{fee(area.travelFee)}</span>
-          </li>)}
+          {serviceAreas.map((area, index) => {
+            const days = crewDays.filter(day => area.serviceDays.includes(day));
+            return <li key={area.id} className="grid grid-cols-[2rem_1fr_auto] items-center gap-x-3 py-2.5">
+              <span className="area-number">{index + 1}</span>
+              <div><p className="font-semibold">{area.name}</p>
+                {days.length > 0 && <p className="text-sm text-muted">{days.map(day => day.slice(0, 3)).join(', ')}</p>}
+              </div>
+              <span className="text-sm font-semibold">{fee(area.travelFee)}</span>
+            </li>;
+          })}
         </ol>
       </div>
-    </Section>
+    </Section>}
 
-    <Section tone="plain">
+    {showDetailedRoutes && crewDays.length > 0 && <Section tone="plain">
       <SectionIntro><Heading>Crew timetable</Heading><Lede>The van marks each day we serve an area.</Lede></SectionIntro>
       <div className="timetable relative overflow-x-auto rounded-ui border border-line" role="region" aria-label="Scrollable crew timetable" tabIndex={0}>
         <table className="w-full min-w-160 border-collapse text-center">
@@ -58,7 +63,7 @@ export default function ServiceAreasPage() {
           </tbody>
         </table>
       </div>
-    </Section>
+    </Section>}
 
     <Section>
       <SectionIntro><Heading>What we need on site</Heading></SectionIntro>
@@ -69,8 +74,8 @@ export default function ServiceAreasPage() {
         </li>)}
       </ul>
       <aside className="mt-8 border-l-4 border-accent bg-bg p-5 sm:mt-12 sm:p-7">
-        <h3 className="text-base">Summer heat · June–September</h3>
-        <p className="mt-2 text-muted">We polish and coat only in shade through the hottest months. Central Phoenix visits require a garage or covered parking during this period.</p>
+        <h3 className="text-base">Shade for polishing and coatings</h3>
+        <p className="mt-2 text-muted">In hot weather, we polish and coat in shade. Let us know if a garage or covered parking is available.</p>
       </aside>
     </Section>
 

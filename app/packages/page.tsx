@@ -64,7 +64,7 @@ export default function PackagesPage() {
         <ShutLine />
         <FAQItem question="Do you need my water or power?">Our vans bring a water tank, generator, deionised rinse and lighting. We need space to work and access to the car.</FAQItem>
         <FAQItem question="How long does a coating cure?">The car needs 24 hours under cover after application. Keep it dry during that time.</FAQItem>
-        <FAQItem question="Can you work in direct summer sun?">We polish and coat only in shade from June through September. A garage or covered parking works well.</FAQItem>
+        <FAQItem question="Can you work in direct summer sun?">We polish and coat in shade on hot days. A garage or covered parking works well.</FAQItem>
         <FAQItem question="What if it rains?">If there’s dry, covered space we can work there. If rain will reach the work area, we’ll arrange another day.</FAQItem>
         <FAQItem question="Do you remove every scratch?">Scratches that go through the clear coat need paint repair. Polishing can reduce shallower defects when the paint-depth readings allow it.</FAQItem>
       </div>

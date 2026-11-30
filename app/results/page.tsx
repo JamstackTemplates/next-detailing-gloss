@@ -7,7 +7,7 @@ import { SiteLink } from '../../components/site-link';
 import { InteractiveTapeLine, TapeLine } from '../../components/tape-line';
 import { packages } from '../../content/packages';
 import { featuredResult, results, type Result } from '../../content/results';
-import { serviceAreas } from '../../content/service-areas';
+import { serviceAreas, showDetailedRoutes } from '../../content/service-areas';
 import { pageMetadata } from '../../lib/page-metadata';
 
 export const metadata = pageMetadata('/results/', 'Results', 'Compare illustrated detail results with before-and-after gloss and paint-depth readings.');
@@ -26,7 +26,7 @@ export default function ResultsPage() {
     <Section tone="gloss">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,2.5fr)_minmax(14rem,1fr)] lg:gap-9">
         <figure className="grid gap-3">
-          <InteractiveTapeLine shot={featuredResult} interior={!packages.find(detail => detail.id === featuredResult.packageId)?.exterior} />
+          <InteractiveTapeLine paint={featuredResult.paint} gloss={featuredResult.gloss} interior={!packages.find(detail => detail.id === featuredResult.packageId)?.exterior} />
           <figcaption className="text-sm text-muted">{featuredResult.vehicle} · {featuredResult.panel}</figcaption>
         </figure>
         <aside className="grid content-center gap-4 lg:border-l lg:border-tape lg:pl-6">
@@ -43,13 +43,13 @@ export default function ResultsPage() {
       <div className="contact-sheet">
         {results.map((shot, index) => {
           const detail = packages.find(item => item.id === shot.packageId)!;
-          const area = serviceAreas.find(item => item.id === shot.areaId)!;
+          const area = showDetailedRoutes ? serviceAreas.find(item => item.id === shot.areaId) : undefined;
           return <figure key={shot.id} id={shot.id} className="contact-frame">
-            <TapeLine shot={shot} compact interior={!detail.exterior} variant={index % 4} />
+            <TapeLine paint={shot.paint} gloss={shot.gloss} compact interior={!detail.exterior} variant={index % 4} />
             <figcaption className="grid gap-2.5 p-4 sm:p-5">
               <div className="flex items-center justify-between gap-2 border-b border-line pb-2 text-xs font-semibold uppercase tracking-wider text-muted">
                 <span>Frame 0{index + 1} · {shot.panel}</span>
-                <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-full border border-line" style={{ background: shot.paint }} aria-hidden="true" />{area.name}</span>
+                {area && <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-full border border-line" style={{ background: shot.paint }} aria-hidden="true" />{area.name}</span>}
               </div>
               <h3 className="text-[.86rem] sm:text-base">{shot.title}</h3>
               <p className="text-sm font-semibold">{shot.vehicle}</p>

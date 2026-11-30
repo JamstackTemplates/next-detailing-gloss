@@ -6,25 +6,25 @@ import { OpenBadge } from '../components/open-badge';
 import { PadRack } from '../components/pad-rack';
 import { SiteLink } from '../components/site-link';
 import { InteractiveTapeLine } from '../components/tape-line';
-import { business, crewHours, crewHoursSummary } from '../content/business';
+import { crewHours, crewHoursSummary, headline, introduction, serviceArea } from '../content/business';
 import { packages } from '../content/packages';
 import { featuredResult } from '../content/results';
-import { serviceAreas } from '../content/service-areas';
+import { serviceAreas, showDetailedRoutes } from '../content/service-areas';
 import { pageMetadata } from '../lib/page-metadata';
 import { site } from '../lib/site';
 import { businessStructuredData, jsonLd } from '../lib/structured-data';
 
-export const metadata = { ...pageMetadata('/', business.name, site.description), title: { absolute: business.name } };
+export const metadata = { ...pageMetadata('/', site.name, site.description), title: { absolute: site.name } };
 
 export default function HomePage() {
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(businessStructuredData()) }} />
     <Hero>
-      <Kicker>Mobile detailing · East Valley, AZ</Kicker>
-      <Hero.Heading><span>Paint so clear</span>{' '}<span>it reflects</span>{' '}<em>the street sign.</em></Hero.Heading>
-      <Hero.Introduction>Mobile paint correction and ceramic coating across the East Valley. We bring the water, the power and the light. You bring the keys.</Hero.Introduction>
+      <Kicker>Mobile detailing{serviceArea && ` · ${serviceArea}`}</Kicker>
+      <Hero.Heading>{headline}</Hero.Heading>
+      <Hero.Introduction>{introduction}</Hero.Introduction>
       <Hero.Actions><RequestLink>Request a detail</RequestLink><Hero.Packages>Compare packages</Hero.Packages></Hero.Actions>
-      <div><OpenBadge hours={crewHours} summary={`Crew hours ${crewHoursSummary}`} /></div>
+      {crewHoursSummary && <div><OpenBadge hours={crewHours} summary={`Crew hours ${crewHoursSummary}`} /></div>}
     </Hero>
 
     <Section tone="gloss">
@@ -36,7 +36,7 @@ export default function HomePage() {
           <SiteLink href="/results/" className="text-link w-fit">See all results</SiteLink>
         </div>
         <figure className="grid min-w-0 gap-3">
-          <InteractiveTapeLine shot={featuredResult} interior={packages.some(detail => detail.id === featuredResult.packageId && !detail.exterior)} />
+          <InteractiveTapeLine paint={featuredResult.paint} gloss={featuredResult.gloss} interior={packages.some(detail => detail.id === featuredResult.packageId && !detail.exterior)} />
           <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm text-muted">
             <span>{featuredResult.vehicle} · {featuredResult.panel}</span>
             {featuredResult.paintDepth && <span>Depth {featuredResult.paintDepth.before} → {featuredResult.paintDepth.after} µm · Gloss measured at 20°</span>}
@@ -83,17 +83,17 @@ export default function HomePage() {
 
     <Section>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div className="grid gap-3"><Kicker>Tempe-based mobile crew</Kicker><Heading>Where we run</Heading></div>
-        <SiteLink href="/service-areas/" className="text-link">See days and travel fees</SiteLink>
+        <div className="grid gap-3">{serviceArea && <Kicker>{serviceArea}</Kicker>}<Heading>Where we run</Heading></div>
+        <SiteLink href="/service-areas/" className="text-link">{showDetailedRoutes ? 'See days and travel fees' : 'Check service coverage'}</SiteLink>
       </div>
-      <ul className="area-strip" aria-label="Service areas and travel fees">
+      {showDetailedRoutes && <ul className="area-strip" aria-label="Service areas and travel fees">
         {serviceAreas.map(area => <li key={area.id}>
           <SiteLink href={`/service-areas/#${area.id}`} className="decal flex items-center gap-2 hover:underline">
             <Icon name="pin" className="size-4 text-accent-ink" />{area.name}
             <small className="rounded-sm bg-bg px-1.5 text-xs text-muted">{area.travelFee ? `$${area.travelFee}` : 'Free'}</small>
           </SiteLink>
         </li>)}
-      </ul>
+      </ul>}
     </Section>
 
     <CallToAction><Heading>Tell us the car, the colour and the worry.</Heading><RequestLink outline>Request a detail</RequestLink></CallToAction>

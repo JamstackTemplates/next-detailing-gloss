@@ -4,14 +4,13 @@ import { ThemeProvider } from 'jamstacks';
 import { ThemeScript } from 'jamstacks/server';
 import { SiteHeader } from '../components/site-header';
 import { SiteFooter } from '../components/site-footer';
-import { business } from '../content/business';
 import { site } from '../lib/site';
 import '@fontsource/michroma/latin-400.css';
 import '@fontsource-variable/exo-2/wght.css';
 import './tailwind.input.css';
 
 export const metadata: Metadata = {
-  title: { default: business.name, template: `%s — ${business.name}` },
+  title: { default: site.name, template: `%s — ${site.name}` },
   description: site.description,
   ...(site.url ? { metadataBase: new URL(`${site.url}/`) } : {}),
 };

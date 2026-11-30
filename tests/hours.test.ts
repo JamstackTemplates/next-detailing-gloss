@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DAYS, openingLabel, validateHours, type OpeningHours } from '../lib/hours.ts';
+import { crewOpeningLabels, DAYS, openingLabel, parseOpeningHours, summarizeOpeningHours, validateHours, type OpeningHours } from '../lib/hours.ts';
 
 const hours: OpeningHours[] = DAYS.map(day => day === 'Monday' ? { day } : { day, opens: '09:00', closes: '17:00' });
 const at = (date: string, zone = 'America/New_York') => openingLabel(hours, zone, new Date(date));
@@ -30,10 +30,18 @@ test('invalid/incomplete/overnight intervals name the weekday to fix', () => {
   assert.throws(() => validateHours(hours.map(x => x.day === 'Tuesday' ? { ...x, closes: undefined } : x)), /Tuesday/);
 });
 
-test('Phoenix crew closes at 5 pm Saturday and stays off the road all Sunday', async () => {
-  const { crewHours } = await import('../content/business.ts');
-  const { crewOpeningLabels } = await import('../lib/hours.ts');
-  const atPhoenix = (instant: string) => openingLabel(crewHours, 'America/Phoenix', new Date(instant), crewOpeningLabels);
+const phoenixHours = parseOpeningHours('Mo-Sa 07:00–17:00');
+
+test('opening schedule renders grouped ranges, split days and a blank week', () => {
+  assert.equal(summarizeOpeningHours(phoenixHours), 'Mon–Sat, 7 am–5 pm');
+  const splitHours = parseOpeningHours('Mo 09:30–18:00; We-Th 09:30–18:00; Su 12:00–16:00');
+  assert.equal(summarizeOpeningHours(splitHours), 'Mon, 9:30 am–6 pm; Wed–Thu, 9:30 am–6 pm; Sun, 12 pm–4 pm');
+  assert.equal(summarizeOpeningHours(parseOpeningHours('')), '');
+  assert.throws(() => parseOpeningHours('Mo-We 09:00–17:00; We 10:00–17:00'), /Wednesday/);
+});
+
+test('Phoenix crew closes at 5 pm Saturday and stays off the road all Sunday', () => {
+  const atPhoenix = (instant: string) => openingLabel(phoenixHours, 'America/Phoenix', new Date(instant), crewOpeningLabels);
   assert.equal(atPhoenix('2026-11-21T23:59:00Z'), 'On the road now · until 5 pm');
   for (const instant of ['2026-11-22T00:00:00Z', '2026-11-22T07:00:00Z', '2026-11-23T06:59:00Z']) {
     assert.equal(atPhoenix(instant), 'Off the road · back Monday 7 am');
@@ -41,9 +49,7 @@ test('Phoenix crew closes at 5 pm Saturday and stays off the road all Sunday', a
   assert.equal(atPhoenix('2026-11-23T14:00:00Z'), 'On the road now · until 5 pm');
 });
 
-test('Denver’s March and November DST changes do not move the Phoenix crew schedule', async () => {
-  const { crewHours } = await import('../content/business.ts');
-  const { crewOpeningLabels } = await import('../lib/hours.ts');
+test('Denver’s March and November DST changes do not move the Phoenix crew schedule', () => {
   const offset = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', timeZoneName: 'shortOffset' });
   const denverOffset = (instant: string) => offset.formatToParts(new Date(instant)).find(part => part.type === 'timeZoneName')?.value;
   for (const [before, after, monday] of [
@@ -52,8 +58,8 @@ test('Denver’s March and November DST changes do not move the Phoenix crew sch
   ]) {
     assert.notEqual(denverOffset(before), denverOffset(after));
     for (const instant of [before, after]) {
-      assert.equal(openingLabel(crewHours, 'America/Phoenix', new Date(instant), crewOpeningLabels), 'Off the road · back Monday 7 am');
+      assert.equal(openingLabel(phoenixHours, 'America/Phoenix', new Date(instant), crewOpeningLabels), 'Off the road · back Monday 7 am');
     }
-    assert.equal(openingLabel(crewHours, 'America/Phoenix', new Date(monday), crewOpeningLabels), 'On the road now · until 5 pm');
+    assert.equal(openingLabel(phoenixHours, 'America/Phoenix', new Date(monday), crewOpeningLabels), 'On the road now · until 5 pm');
   }
 });

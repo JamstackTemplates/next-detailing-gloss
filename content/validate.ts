@@ -1,9 +1,9 @@
 import { addons, type AddOn } from './addons.ts';
-import { business, crewDays, crewHours } from './business.ts';
+import { crewHours, headline, introduction, publicEmail, publicPhone } from './business.ts';
 import { packages, pads, vehicleSizes, type DetailPackage, type VehicleSize } from './packages.ts';
 import { results, type Result } from './results.ts';
 import { serviceAreas, type ServiceArea } from './service-areas.ts';
-import { validateHours } from '../lib/hours.ts';
+import { DAYS, validateHours } from '../lib/hours.ts';
 
 type Collections = { packages: DetailPackage[]; addons: AddOn[]; serviceAreas: ServiceArea[]; results: Result[] };
 
@@ -23,11 +23,13 @@ function exactlyOneFeatured(items: (DetailPackage | Result)[], collection: strin
 
 export function validateContent(data: Collections = { packages, addons, serviceAreas, results }) {
   validateHours(crewHours);
-  for (const key of ['name', 'email', 'phone', 'phoneHref', 'base', 'city'] as const) {
-    requireField(filled(business[key]), 'business', key, 'required');
+  requireField(filled(headline), 'business', 'headline', 'required');
+  requireField(filled(introduction), 'business', 'introduction', 'required');
+  requireField(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(publicEmail), 'business', 'email', 'expected a public email address');
+  if (publicPhone) {
+    requireField(/^\+?[0-9(). -]{5,32}$/.test(publicPhone) && publicPhone.replace(/\D/g, '').length >= 5,
+      'business', 'phone', 'expected a public phone number');
   }
-  requireField(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(business.email), 'business', 'email', 'expected a public email address');
-  requireField(business.phoneHref === `tel:+1${business.phone.replace(/\D/g, '')}`, 'business', 'phoneHref', 'must match phone');
 
   const seen = new Set<string>();
   for (const [collection, items] of Object.entries(data)) {
@@ -82,7 +84,7 @@ export function validateContent(data: Collections = { packages, addons, serviceA
   for (const area of data.serviceAreas) {
     const { id } = area;
     requireField(filled(area.name), id, 'name', 'required');
-    requireField(nonemptyList(area.serviceDays) && area.serviceDays.every(day => crewDays.includes(day)), id, 'serviceDays', 'use the crew’s open weekdays');
+    requireField(nonemptyList(area.serviceDays) && area.serviceDays.every(day => DAYS.includes(day)), id, 'serviceDays', 'use full weekday names');
     requireField(new Set(area.serviceDays).size === area.serviceDays.length, id, 'serviceDays', 'weekdays must be unique');
     requireField(whole(area.travelFee, 0, 100), id, 'travelFee', 'expected whole USD from 0 to 100');
     for (const axis of ['x', 'y'] as const) {

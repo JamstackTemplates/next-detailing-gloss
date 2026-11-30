@@ -75,10 +75,13 @@ starter as a final design. Remove `plan/` and `.claude/skills/` before publishin
 
 ## Mirror Finish content ownership
 
-Edit the Home lead and correction steps in `app/page.tsx`, package guidance and FAQ in
+Edit the Home correction steps in `app/page.tsx`, package guidance and FAQ in
 `app/packages/page.tsx`, the measurement explainer in `app/results/page.tsx`, on-site and heat
 guidance in `app/service-areas/page.tsx`, and enquiry instructions in `app/contact/page.tsx`.
-`content/business.ts` owns shared contact details and hours. `content/packages.ts` owns package
+The portal binds the homepage headline, introduction, public contact details, coverage, dispatch
+base and schedule in `content/business.ts`. It binds the public name, description and time zone in
+`site.config.json`. Rehash the reviewed source after changing these setup literals or the contract in
+`jamstacks/setup.json`. `content/packages.ts` owns package
 prices and prerequisites, `content/addons.ts` owns add-on availability, `content/service-areas.ts`
 owns route positions and fees, and `content/results.ts` owns the contact sheet. See README for
 owner edit examples. Keep the SVG artwork in `components/art/` and gallery captures in `jamstacks/`.

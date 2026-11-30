@@ -1,3 +1,5 @@
+import { site } from '../../lib/site';
+
 const callouts = [
   { label: 'Water tank', sub: '100 gal baffled', x: 219, y: 211, end: 105, top: true },
   { label: 'Hose reel', sub: '100 ft pressure line', x: 348, y: 167, end: 325, top: true },
@@ -8,6 +10,8 @@ const callouts = [
 ];
 
 export function RigCutaway({ compact = false }: { compact?: boolean }) {
+  const brand = site.name.replace(/\s+\S+$/, '');
+  const decal = brand.length <= 16 ? brand.toUpperCase() : 'MOBILE DETAILING';
   return <svg viewBox={compact ? '45 85 930 260' : '0 0 1000 398'} className="block w-full"
     role={compact ? undefined : 'img'} aria-hidden={compact ? true : undefined}
     aria-label={compact ? undefined : 'Mobile detailing van cutaway showing a water tank, hose reel, pad rack, inspection lights, generator and deionised rinse'}>
@@ -55,7 +59,7 @@ export function RigCutaway({ compact = false }: { compact?: boolean }) {
       <circle cx={x} cy="287" r="23" fill="#415361" stroke="#c0d0da" strokeWidth="1.5" />
       <circle cx={x} cy="287" r="10" fill="#a8b6c4" stroke="#1f303c" strokeWidth="1.5" />
     </g>)}
-    <text x="756" y="224" fill="#13202b" fontFamily="var(--font-display)" fontSize="9.5" letterSpacing="1" textAnchor="middle">MIRROR FINISH</text>
+    <text x="756" y="224" fill="#13202b" fontFamily="var(--font-display)" fontSize="9.5" letterSpacing="1" textAnchor="middle">{decal}</text>
     {!compact && <g fill="currentColor">
       {callouts.map(({ label, sub, x, y, end, top }) => <g key={label}>
         <path d={`M${x} ${y} ${end} ${top ? 62 : 346}h26`} fill="none" stroke="var(--tape)" strokeWidth="1.5" />
